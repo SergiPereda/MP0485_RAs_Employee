@@ -1,0 +1,41 @@
+package controller;
+
+import dao.Dao;
+import model.Employee;
+import java.sql.SQLException;
+import java.util.List;
+
+public class Controller
+{
+    private final Dao dao;
+
+    public Controller(Dao dao)
+    {
+        this.dao = dao;
+    }
+
+    public void addEmployee(Employee employee) throws SQLException
+    {
+        dao.addEmployee(employee);
+    }
+
+    public boolean updateEmployee(Employee employee) throws SQLException
+    {
+        return dao.updateEmployee(employee);
+    }
+
+    public boolean deleteEmployee(int id) throws SQLException
+    {
+        return dao.deleteEmployee(id);
+    }
+
+    public List<Employee> listEmployees() throws SQLException
+    {
+        return dao.listEmployees();
+    }
+
+    public void exit()
+    {
+        System.exit(0);
+    }
+}

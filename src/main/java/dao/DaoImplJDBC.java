@@ -1,0 +1,103 @@
+package dao;
+
+import model.Employee;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
+
+public class DaoImplJDBC implements Dao
+{
+    private static final String CONNECTION_DATA = "jdbc:mysql://localhost:3306/";
+    private static final String DATABASE = "MP0485_employee";
+    private static final String USER = "root";
+    private static final String PASSWORD = "";
+    private boolean initialized;
+
+    private Connection connect() throws SQLException
+    {
+        if (!initialized)
+        {
+            try (Connection server = DriverManager.getConnection(CONNECTION_DATA, USER, PASSWORD);
+                    Statement stmt = server.createStatement())
+            {
+                stmt.executeUpdate("CREATE DATABASE IF NOT EXISTS " + DATABASE);
+            }
+            try (Connection database = DriverManager.getConnection(CONNECTION_DATA + DATABASE, USER, PASSWORD);
+                    Statement stmt = database.createStatement())
+            {
+                stmt.executeUpdate("CREATE TABLE IF NOT EXISTS employees ("
+                        + "id INT PRIMARY KEY AUTO_INCREMENT, "
+                        + "name VARCHAR(50), "
+                        + "age INT, "
+                        + "department VARCHAR(50), "
+                        + "salary DOUBLE)");
+            }
+            initialized = true;
+        }
+        return DriverManager.getConnection(CONNECTION_DATA + DATABASE, USER, PASSWORD);
+    }
+
+    @Override
+    public void addEmployee(Employee employee) throws SQLException
+    {
+        String query = "INSERT INTO employees (name, age, department, salary) VALUES (?, ?, ?, ?)";
+        try (Connection con = connect(); PreparedStatement ps = con.prepareStatement(query))
+        {
+            assignData(ps, employee);
+            ps.executeUpdate();
+        }
+    }
+
+    @Override
+    public boolean updateEmployee(Employee employee) throws SQLException
+    {
+        String query = "UPDATE employees SET name=?, age=?, department=?, salary=? WHERE id=?";
+        try (Connection con = connect(); PreparedStatement ps = con.prepareStatement(query))
+        {
+            assignData(ps, employee);
+            ps.setInt(5, employee.getId());
+            return ps.executeUpdate() > 0;
+        }
+    }
+
+    @Override
+    public boolean deleteEmployee(int id) throws SQLException
+    {
+        String query = "DELETE FROM employees WHERE id=?";
+        try (Connection con = connect(); PreparedStatement ps = con.prepareStatement(query))
+        {
+            ps.setInt(1, id);
+            return ps.executeUpdate() > 0;
+        }
+    }
+
+    @Override
+    public List<Employee> listEmployees() throws SQLException
+    {
+        List<Employee> employees = new ArrayList<>();
+        try (Connection con = connect();
+                PreparedStatement ps = con.prepareStatement("SELECT id, name, age, department, salary FROM employees");
+                ResultSet rs = ps.executeQuery())
+        {
+            while (rs.next())
+            {
+                employees.add(new Employee(rs.getInt("id"), rs.getString("name"),
+                        rs.getInt("age"), rs.getString("department"), rs.getDouble("salary")));
+            }
+        }
+        return employees;
+    }
+
+    private void assignData(PreparedStatement ps, Employee employee) throws SQLException
+    {
+        ps.setString(1, employee.getName());
+        ps.setInt(2, employee.getAge());
+        ps.setString(3, employee.getDepartment());
+        ps.setDouble(4, employee.getSalary());
+    }
+}
