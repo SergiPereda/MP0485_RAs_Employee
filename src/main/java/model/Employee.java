@@ -7,7 +7,12 @@ public class Employee extends Person
 
     public Employee(int id, String name, int age, String department, double salary)
     {
-        super(id, name, age);
+        this(id, name, age, null, department, salary);
+    }
+
+    public Employee(int id, String name, int age, String email, String department, double salary)
+    {
+        super(id, name, age, email);
         this.department = department;
         this.salary = salary;
     }
@@ -35,6 +40,6 @@ public class Employee extends Person
     @Override
     public String toString()
     {
-        return "Employee{" + "id=" + getId() + ", name=" + getName() + ", age=" + getAge() + ", department=" + department + ", salary=" + salary + '}';
+        return "Employee{" + "id=" + getId() + ", name=" + getName() + ", age=" + getAge() + ", email=" + getEmail() + ", department=" + department + ", salary=" + salary + '}';
     }
 }
