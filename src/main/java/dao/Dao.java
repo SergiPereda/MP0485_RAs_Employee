@@ -11,6 +11,8 @@ public interface Dao
     boolean updateEmployee(Employee employee) throws SQLException;
 
     boolean deleteEmployee(int id) throws SQLException;
+    
+    boolean deleteAllEmployees() throws SQLException;
 
     List<Employee> listEmployees() throws SQLException;
 }

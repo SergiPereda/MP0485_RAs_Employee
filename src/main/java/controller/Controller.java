@@ -28,6 +28,11 @@ public class Controller
     {
         return dao.deleteEmployee(id);
     }
+    
+    public boolean deleteAllEmployees() throws SQLException
+    {
+        return dao.deleteAllEmployees();
+    }
 
     public List<Employee> listEmployees() throws SQLException
     {
