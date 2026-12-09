@@ -54,14 +54,15 @@ public class MainMenu extends javax.swing.JFrame
         jExit = new javax.swing.JLabel();
         jExitButton = new javax.swing.JButton();
         jDeleteAllButton1 = new javax.swing.JButton();
+        JSearchByName = new javax.swing.JButton();
         jBackground = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 10, 540, 130));
+        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 10, 540, 130));
 
         jAdd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Resources/NewEmployeeButton.png"))); // NOI18N
-        getContentPane().add(jAdd, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 70, 180, 70));
+        getContentPane().add(jAdd, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 110, 180, 70));
 
         jAddButton.setBorderPainted(false);
         jAddButton.setContentAreaFilled(false);
@@ -70,10 +71,10 @@ public class MainMenu extends javax.swing.JFrame
                 jAddButtonActionPerformed(evt);
             }
         });
-        getContentPane().add(jAddButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 70, 180, 70));
+        getContentPane().add(jAddButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 110, 180, 70));
 
         jUpdate.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Resources/UpdateEmployeeButton.png"))); // NOI18N
-        getContentPane().add(jUpdate, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 150, 200, 70));
+        getContentPane().add(jUpdate, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 190, 200, 70));
 
         jUpdateButton.setBorderPainted(false);
         jUpdateButton.setContentAreaFilled(false);
@@ -82,10 +83,10 @@ public class MainMenu extends javax.swing.JFrame
                 jUpdateButtonActionPerformed(evt);
             }
         });
-        getContentPane().add(jUpdateButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 150, 200, 70));
+        getContentPane().add(jUpdateButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 190, 200, 70));
 
         jDelete.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Resources/DeleteEmployeeButton.png"))); // NOI18N
-        getContentPane().add(jDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 310, 190, 70));
+        getContentPane().add(jDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 360, 190, 70));
 
         jDeleteButton.setBorderPainted(false);
         jDeleteButton.setContentAreaFilled(false);
@@ -94,10 +95,10 @@ public class MainMenu extends javax.swing.JFrame
                 jDeleteButtonActionPerformed(evt);
             }
         });
-        getContentPane().add(jDeleteButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 310, 190, 70));
+        getContentPane().add(jDeleteButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 360, 190, 70));
 
         jList.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Resources/EmployeeListButton.png"))); // NOI18N
-        getContentPane().add(jList, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 230, 180, 70));
+        getContentPane().add(jList, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 270, 180, 70));
 
         jListButton.setBorderPainted(false);
         jListButton.setContentAreaFilled(false);
@@ -106,7 +107,7 @@ public class MainMenu extends javax.swing.JFrame
                 jListButtonActionPerformed(evt);
             }
         });
-        getContentPane().add(jListButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 230, 180, 70));
+        getContentPane().add(jListButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 270, 180, 70));
 
         jExit.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Resources/ExitButton.png"))); // NOI18N
         getContentPane().add(jExit, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 10, 110, 70));
@@ -129,8 +130,20 @@ public class MainMenu extends javax.swing.JFrame
                 jDeleteAllButton1ActionPerformed(evt);
             }
         });
-        getContentPane().add(jDeleteAllButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 390, 180, 60));
+        getContentPane().add(jDeleteAllButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 110, 180, 60));
         jDeleteAllButton1.getAccessibleContext().setAccessibleName("");
+
+        JSearchByName.setBackground(new java.awt.Color(51, 153, 255));
+        JSearchByName.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        JSearchByName.setForeground(new java.awt.Color(255, 255, 255));
+        JSearchByName.setText("Search employee");
+        JSearchByName.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                JSearchByNameActionPerformed(evt);
+            }
+        });
+        getContentPane().add(JSearchByName, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 190, 180, 60));
+        JSearchByName.getAccessibleContext().setAccessibleName("");
 
         jBackground.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         jBackground.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -242,6 +255,51 @@ public class MainMenu extends javax.swing.JFrame
             
     }//GEN-LAST:event_jDeleteAllButton1ActionPerformed
 
+    private void JSearchByNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_JSearchByNameActionPerformed
+        // TODO add your handling code here:
+        String nameSearch = JOptionPane.showInputDialog(this, "Employee name:", "Search", JOptionPane.QUESTION_MESSAGE);
+        
+        if (nameSearch == null) {
+            return;
+        }
+        
+        nameSearch = nameSearch.trim();
+        
+        if (nameSearch.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Field is empty.", "Java", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        boolean found = false;
+        try
+        {
+            StringBuilder sb = new StringBuilder();
+            for (Employee employee : controller.searchEmployeesByName()) {
+                if (employee.getName().equalsIgnoreCase(nameSearch)) {
+                    sb.append("ID: ").append(employee.getId())
+                            .append(", Name: ").append(employee.getName())
+                            .append(", Age: ").append(employee.getAge())
+                            .append(", Email: ").append(employee.getEmail())
+                            .append(", Department: ").append(employee.getDepartment())
+                            .append(", Salary: ").append(employee.getSalary())
+                            .append("\n");
+                    found = true;
+                }           
+            }
+            
+            if (!found) {
+                JOptionPane.showMessageDialog(this, "There are no employees with the name specified", "Java", JOptionPane.WARNING_MESSAGE);
+                return;
+            } 
+            
+            JOptionPane.showMessageDialog(this, sb.toString());        
+        }
+        catch (SQLException e)
+        {
+            showError("search", e);
+        }
+    }//GEN-LAST:event_JSearchByNameActionPerformed
+
     private Employee requestEmployee(int id, boolean update)
     {
         String name = JOptionPane.showInputDialog(this, update ? "New name:" : "Enter the employee name:");
@@ -320,6 +378,7 @@ public class MainMenu extends javax.swing.JFrame
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton JSearchByName;
     private javax.swing.JLabel jAdd;
     private javax.swing.JButton jAddButton;
     private javax.swing.JLabel jBackground;
