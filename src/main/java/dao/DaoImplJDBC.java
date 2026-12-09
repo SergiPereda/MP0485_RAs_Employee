@@ -103,6 +103,23 @@ public class DaoImplJDBC implements Dao
         }
         return employees;
     }
+    
+    @Override
+    public List<Employee> searchEmployeesByName() throws SQLException
+    {
+        List<Employee> employees = new ArrayList<>();
+        try (Connection con = connect();
+                PreparedStatement ps = con.prepareStatement("SELECT id, name, age, email, department, salary FROM employees WHERE (name = ?)");
+                ResultSet rs = ps.executeQuery())
+        {
+            while (rs.next())
+            {
+                employees.add(new Employee(rs.getInt("id"), rs.getString("name"),
+                        rs.getInt("age"),rs.getString("email"), rs.getString("department"), rs.getDouble("salary")));
+            }
+        }
+        return employees;
+    }
 
     private void assignData(PreparedStatement ps, Employee employee) throws SQLException
     {
