@@ -17,4 +17,7 @@ public interface Dao
     List<Employee> listEmployees() throws SQLException;
     
     List<Employee> searchEmployeesByName() throws SQLException;
+    
+    int NumEmployees() throws SQLException;
+
 }
