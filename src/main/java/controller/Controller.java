@@ -1,13 +1,26 @@
 package controller;
 
 import dao.Dao;
+import java.awt.event.ActionEvent;
 import model.Employee;
+import view.CountEmployees;
+import view.MainMenu;
 import java.sql.SQLException;
 import java.util.List;
+import java.util.ArrayList;
+import javax.swing.JDialog;
+import java.awt.event.ActionListener;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.JButton;
 
-public class Controller
+public class Controller //implements ActionListener
 {
     private final Dao dao;
+    //private MainMenu menu;
+    //private CountEmployees count;
+    //private CountEmployees Ce;
+    
 
     public Controller(Dao dao)
     {
@@ -42,6 +55,23 @@ public class Controller
     public List<Employee> searchEmployeesByName() throws SQLException
     {
         return dao.listEmployees();
+    }
+    
+    /*public void NumEmployees() throws SQLException
+    {
+        List<Employee> employee = new ArrayList<>();
+        count = new CountEmployees(menu, true);
+        count.setLocationRelativeTo(null);
+        if (employee.isEmpty()) {
+                count.getCountResult().setText(String.valueOf(0));
+            } else {
+                count.getCountResult().setText(String.valueOf(employee.size()));
+            }
+            count.setVisible(true);
+    }*/
+    
+    public int NumEmployees() throws SQLException {
+        return dao.NumEmployees();
     }
 
     public void exit()

@@ -7,6 +7,7 @@ import java.sql.SQLException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JOptionPane;
+import javax.swing.JButton;
 
 public class MainMenu extends javax.swing.JFrame
 {
@@ -32,6 +33,10 @@ public class MainMenu extends javax.swing.JFrame
         setLocationRelativeTo(null);
         setTitle("Employee Manager");
     }
+    
+    /*public JButton getCountEmployees() {
+        return jNumEmployees;
+    }*/
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -55,11 +60,12 @@ public class MainMenu extends javax.swing.JFrame
         jExitButton = new javax.swing.JButton();
         jDeleteAllButton1 = new javax.swing.JButton();
         JSearchByName = new javax.swing.JButton();
+        jNumEmployees = new javax.swing.JButton();
         jBackground = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 10, 540, 130));
+        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 10, 450, 90));
 
         jAdd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Resources/NewEmployeeButton.png"))); // NOI18N
         getContentPane().add(jAdd, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 110, 180, 70));
@@ -144,6 +150,17 @@ public class MainMenu extends javax.swing.JFrame
         });
         getContentPane().add(JSearchByName, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 190, 180, 60));
         JSearchByName.getAccessibleContext().setAccessibleName("");
+
+        jNumEmployees.setBackground(new java.awt.Color(51, 153, 255));
+        jNumEmployees.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jNumEmployees.setForeground(new java.awt.Color(255, 255, 255));
+        jNumEmployees.setText("Number of employees");
+        jNumEmployees.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jNumEmployeesActionPerformed(evt);
+            }
+        });
+        getContentPane().add(jNumEmployees, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 270, 180, 60));
 
         jBackground.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         jBackground.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -300,6 +317,19 @@ public class MainMenu extends javax.swing.JFrame
         }
     }//GEN-LAST:event_JSearchByNameActionPerformed
 
+    private void jNumEmployeesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jNumEmployeesActionPerformed
+        // TODO add your handling code here:
+        try {
+            int total = controller.NumEmployees();
+            
+            CountEmployees dialog = new CountEmployees(this, true);
+            dialog.getCountResult().setText(String.valueOf(total));
+            dialog.setVisible(true);
+        } catch (SQLException e){
+            showError("count", e);
+        }
+    }//GEN-LAST:event_jNumEmployeesActionPerformed
+
     private Employee requestEmployee(int id, boolean update)
     {
         String name = JOptionPane.showInputDialog(this, update ? "New name:" : "Enter the employee name:");
@@ -390,6 +420,7 @@ public class MainMenu extends javax.swing.JFrame
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jList;
     private javax.swing.JButton jListButton;
+    private javax.swing.JButton jNumEmployees;
     private javax.swing.JLabel jUpdate;
     private javax.swing.JButton jUpdateButton;
     // End of variables declaration//GEN-END:variables
