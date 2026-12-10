@@ -78,6 +78,11 @@ public class Controller //implements ActionListener
     {
         return dao.searchEmployeesWithGreaterSalary(searchSalary);
     }
+    
+    public List<Employee> searchEmployeesByDepartment() throws SQLException
+    {
+        return dao.listEmployees();
+    }
 
     public void exit()
     {
