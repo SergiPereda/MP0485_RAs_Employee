@@ -73,6 +73,11 @@ public class Controller //implements ActionListener
     public int NumEmployees() throws SQLException {
         return dao.NumEmployees();
     }
+    
+    public List<Employee> searchEmployeesWithSalaryGreater(double searchSalary) throws SQLException
+    {
+        return dao.searchEmployeesWithGreaterSalary(searchSalary);
+    }
 
     public void exit()
     {
