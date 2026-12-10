@@ -8,6 +8,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JOptionPane;
 import javax.swing.JButton;
+import java.util.List;
 
 public class MainMenu extends javax.swing.JFrame
 {
@@ -61,6 +62,7 @@ public class MainMenu extends javax.swing.JFrame
         jDeleteAllButton1 = new javax.swing.JButton();
         JSearchByName = new javax.swing.JButton();
         jNumEmployees = new javax.swing.JButton();
+        JEmployeeSalary = new javax.swing.JButton();
         jBackground = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -161,6 +163,18 @@ public class MainMenu extends javax.swing.JFrame
             }
         });
         getContentPane().add(jNumEmployees, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 270, 180, 60));
+
+        JEmployeeSalary.setBackground(new java.awt.Color(51, 153, 255));
+        JEmployeeSalary.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        JEmployeeSalary.setForeground(new java.awt.Color(255, 255, 255));
+        JEmployeeSalary.setText("Employees with greater salary");
+        JEmployeeSalary.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                JEmployeeSalaryActionPerformed(evt);
+            }
+        });
+        getContentPane().add(JEmployeeSalary, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 360, -1, 60));
+        JEmployeeSalary.getAccessibleContext().setAccessibleName("");
 
         jBackground.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         jBackground.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -330,6 +344,53 @@ public class MainMenu extends javax.swing.JFrame
         }
     }//GEN-LAST:event_jNumEmployeesActionPerformed
 
+    private void JEmployeeSalaryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_JEmployeeSalaryActionPerformed
+        // TODO add your handling code here:
+        String salarySearch = JOptionPane.showInputDialog(this, "Input a salary number:", "Search Salary", JOptionPane.QUESTION_MESSAGE);
+        
+        if (salarySearch == null) {
+            return;
+        }
+        
+        salarySearch = salarySearch.trim();
+        
+        if (salarySearch.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Field is empty.", "Java", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        try
+        {
+            double searchSalary = Double.parseDouble(salarySearch.replace(",","."));
+            List<Employee> employees = controller.searchEmployeesWithSalaryGreater(searchSalary);
+            
+            if (employees.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "No employees found.", "Java", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            
+            StringBuilder sb = new StringBuilder();
+            for (Employee employee : employees) {
+                    sb.append("ID: ").append(employee.getId())
+                            .append(", Name: ").append(employee.getName())
+                            .append(", Age: ").append(employee.getAge())
+                            .append(", Email: ").append(employee.getEmail())
+                            .append(", Department: ").append(employee.getDepartment())
+                            .append(", Salary: ").append(employee.getSalary())
+                            .append("\n");       
+            }
+            JOptionPane.showMessageDialog(this, sb.toString()); 
+        }
+        catch (NumberFormatException e) 
+        {
+            showInvalidNumber();  
+        }
+        catch (SQLException e)
+        {
+            showError("search salary", e);
+        }
+    }//GEN-LAST:event_JEmployeeSalaryActionPerformed
+
     private Employee requestEmployee(int id, boolean update)
     {
         String name = JOptionPane.showInputDialog(this, update ? "New name:" : "Enter the employee name:");
@@ -408,6 +469,7 @@ public class MainMenu extends javax.swing.JFrame
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton JEmployeeSalary;
     private javax.swing.JButton JSearchByName;
     private javax.swing.JLabel jAdd;
     private javax.swing.JButton jAddButton;
